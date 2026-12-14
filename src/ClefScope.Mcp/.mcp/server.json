@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "description": "Read-only MCP server for investigating structured .NET logs (Serilog CLEF and MEL JSON).",
+  "name": "io.github.pasternakandrjj/ClefScope",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "nuget",
+      "identifier": "ClefScope.Mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [],
+      "environmentVariables": [
+        {
+          "name": "CLEFSCOPE_ROOT",
+          "description": "Directory with the log files. The server reads nothing outside it.",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "CLEFSCOPE_MAX_MB",
+          "description": "Largest log file to load, in MB. Default 500.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/pasternakandrjj/ClefScope",
+    "source": "github"
+  }
+}
