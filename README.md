@@ -12,6 +12,22 @@ Supported formats, one JSON object per line:
 
 Lines in other formats are counted and skipped, not guessed at.
 
+## How it works
+
+```mermaid
+flowchart LR
+    Agent(["AI agent<br/>(Claude Code, Copilot, ...)"]) -- "MCP over stdio" --> Server["ClefScope.Mcp<br/>5 read-only tools"]
+    Server --> Guard{"PathGuard<br/>only CLEFSCOPE_ROOT"}
+    Guard --> Catalog["LogCatalog<br/>cache, up to 4 files"]
+    Catalog -- "first call: parse" --> File[("log file<br/>CLEF / MEL JSON")]
+    Catalog --> Queries["LogQueries<br/>filter, fingerprint, group, count"]
+    Queries -- "compact JSON,<br/>capped + hints" --> Agent
+```
+
+On a 102,250-event (40 MB) log: the first call parses the file in about 0.5 s, then each tool answers in 1–100 ms,
+and `group_errors` returns 2.4 KB instead of 2.3 MB of raw error lines ([benchmarks](docs/BENCHMARKS.md)).
+Why it is built this way and what it does not do: [docs/DECISIONS.md](docs/DECISIONS.md).
+
 ## Tools
 
 | Tool | What it answers |

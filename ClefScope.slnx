@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/ClefScope.Benchmarks/ClefScope.Benchmarks.csproj" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/ClefScope.Core/ClefScope.Core.csproj" />
     <Project Path="src/ClefScope.Mcp/ClefScope.Mcp.csproj" />
