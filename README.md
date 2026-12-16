@@ -26,6 +26,9 @@ flowchart LR
 
 On a 102,250-event (40 MB) log: the first call parses the file in about 0.5 s, then each tool answers in 1–100 ms,
 and `group_errors` returns 2.4 KB instead of 2.3 MB of raw error lines ([benchmarks](docs/BENCHMARKS.md)).
+In six Claude Code runs on that log, the agent found all three planted problems with and without ClefScope, and
+with it finished about 2.3x faster using about 2.8x fewer tokens
+([agent runs](docs/BENCHMARKS.md#agent-runs-claude-code-with-and-without-clefscope)).
 Why it is built this way and what it does not do: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Tools
